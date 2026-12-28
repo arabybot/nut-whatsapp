@@ -6,6 +6,7 @@ import json
 import os
 import pathlib
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -69,7 +70,7 @@ class Case(unittest.TestCase):
         environment.pop("NOTIFYTYPE", None)
         if kind:
             environment.update(NOTIFYTYPE=kind, UPSNAME=ups)
-        return subprocess.Popen([PROGRAM, "--settings", str(self.folder / "whatsapp.conf")] + ([text] if text else []), env=environment,
+        return subprocess.Popen([sys.executable, PROGRAM, "--settings", str(self.folder / "whatsapp.conf")] + ([text] if text else []), env=environment,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
 
     def run_(self, *arguments, **named):
