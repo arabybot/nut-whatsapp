@@ -1,0 +1,28 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  program:
+    runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      matrix:
+        python: ['3.6', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tests/test_program.py
+
+  nut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends nut-client nut-server
+      - run: sudo python3 tests/e2e.py
